@@ -18,6 +18,15 @@ For hobbyists and clubs, not ISSF certification.
      (protocol undocumented; reverse-engineer, read-only). IMU stays the baseline.
    - Live-fire calibration can use the scoring camera's detected holes automatically.
 
+### Trainer parts (in hand, 2026-11-13)
+- Camera: Arducam OV9281 (SKU B0165), 1 MP mono global shutter, 1280x800, 3 um pixels, CSI, M12 mount.
+- Lens: Arducam M2025ZH01 (SKU LN016), 25 mm M12, 1/2" format.
+  -> 0.12 mrad/px = 1.2 mm/px at 10 m; field ~1.5 x 1.0 m; 59.5 mm aiming black ~50 px across.
+- Compute: Raspberry Pi Zero 2 W on the pistol (22-pin CSI: needs the Zero camera cable).
+- IMU: Adafruit LSM6DSOX (product 4438), I2C (STEMMA QT) or SPI, 2 interrupt pins,
+  accel up to +-16 g, gyro up to 2000 dps, up to 6.7 kHz, 1.7 g.
+- Not decided: power (cable to a pocket bank vs small LiPo), mount/clamp.
+
 Shared across both: web UI, target library (data files), session/series model, offline Pi hotspot.
 Design data models (shots, timestamps, sessions, target definitions) so trainer traces can
 attach to the same sessions as scored shots later. Do not build trainer code until asked.
